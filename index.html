@@ -1,85 +1,67 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simulador de Reservas de Hoteles</title>
+    <title>Entrega Final CodeHouse</title>
     <link rel="stylesheet" href="style.css">
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="./main.js" defer></script>
-
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="./main.js" defer></script>
 </head>
 <body>
-
     <header>
-        <h1>🏨 Simulador de Reservas de Hoteles</h1>
-        <p>Encuentra el hotel ideal para tus vacaciones</p>
+        <h1>Reserva de Hoteles</h1>
+        <p>Seleccione su hotel y reserve su estadía</p>
+        <a href="carrito.html" id="carritoLink">Carrito de Reservas</a>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="link">Inicio</a></li>
+                <li><a href="#hoteles" class="link">Hoteles</a></li>
+            </ul>
+        </nav>
     </header>
-
     <main>
-
-        <!-- Filtros de busqueda y orden  -->
-
         <section id="filtros">
-            <h2>Buscar hoteles</h2>
-
-            <input
-                type="text"
-                id="buscador"
-                placeholder="Buscar por nombre..."
-            >
-
+            <h2>Buscar Hoteles</h2>
+            <input type="text" id="buscador" placeholder="Buscar por nombre...">
             <select id="filtroCiudad">
                 <option value="">Todas las ciudades</option>
             </select>
-
             <select id="ordenPrecio">
                 <option value="">Ordenar por precio</option>
-                <option value="asc">Menor a mayor</option>
-                <option value="desc">Mayor a menor</option>
+                <option value="asc">Menor a Mayor</option>
+                <option value="desc">Mayor a Menor</option>
             </select>
         </section>
-
-        <section>
-            <h2>Hoteles disponibles</h2>
-
-            <div id="contenedorHoteles">
-                
-            </div>
+        <section id="hoteles" class="products">
+            <h2>Hoteles Disponibles</h2>
+            <div id="contenedorHoteles"></div>
         </section>
-
-     
         <section id="reserva">
             <h2>Mi Reserva</h2>
-
-            <div id="carritoReserva">
-                <p>No hay reservas seleccionadas.</p>
-            </div>
-
-            <h3>Total: USD <span id="totalReserva">0</span></h3>
-
+            <p>
+                Total: USD
+                <span id="totalReserva">0</span>
+            </p>
             <button id="confirmarReserva">
                 Confirmar Reserva
             </button>
         </section>
-
-   
         <section id="estadisticas">
             <h2>Información</h2>
-
             <p>
                 Hoteles encontrados:
                 <span id="cantidadHoteles">0</span>
             </p>
-
             <p>
                 Reservas realizadas:
                 <span id="cantidadReservas">0</span>
             </p>
         </section>
-
     </main>
-
- 
+    <footer>
+        <p>&copy; Reserva de Hoteles.</p>
+    </footer>
+    
 </body>
 </html>

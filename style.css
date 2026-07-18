@@ -1,54 +1,174 @@
+/* Estilos generales */
+
 body {
-    font-family: Arial;
-    background-color: #eeeeee;
-    text-align: center;
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2;
+    margin: 0;
+    padding: 0;
 }
+
+/* Encabezado */
 
 header {
     background-color: steelblue;
     color: white;
-    padding: 15px;
+    text-align: center;
+    padding: 30px;
+    position: relative;
 }
+
+header h1 {
+    margin: 0;
+}
+
+header p {
+    margin-top: 15px;
+}
+
+/* Navegación */
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Link del carrito */
+
+#carritoLink {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+#carritoLink:hover {
+    text-decoration: underline;
+}
+
+/* Contenido principal */
+
+main {
+    width: 90%;
+    margin: auto;
+}
+
+/* Secciones */
+
+section {
+    margin-top: 30px;
+}
+
+/* Títulos */
+
+h2 {
+    text-align: center;
+}
+
+/* Filtros */
 
 #filtros {
-    margin: 20px;
+    text-align: center;
 }
 
-input,
-select,
-button {
-    padding: 8px;
-    margin: 5px;
+#filtros input,
+#filtros select {
+    padding: 10px;
+    margin: 10px;
 }
+
+/* Contenedor de hoteles */
 
 #contenedorHoteles {
     display: flex;
-    flex-wrap: wrap;
     justify-content: center;
+    flex-wrap: wrap;
 }
+
+/* Tarjetas */
 
 .card {
     width: 250px;
     background-color: white;
-    border: 1px solid gray;
+    border: 1px solid lightgray;
+    border-radius: 5px;
+    padding: 15px;
     margin: 15px;
-    padding: 10px;
+    text-align: center;
 }
 
 .card img {
     width: 220px;
     height: 150px;
+    object-fit: cover;
+    border-radius: 5px;
 }
+
+.card h3 {
+    margin-top: 10px;
+}
+
+.card button {
+    margin-top: 10px;
+}
+
+/* Botones */
 
 button {
     background-color: steelblue;
     color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
 }
+
+button:hover {
+    background-color: #2d5f8b;
+}
+
+/* Reserva */
 
 #reserva {
-    margin-top: 30px;
+    text-align: center;
 }
 
+/* Estadísticas */
+
 #estadisticas {
+    text-align: center;
+}
+
+/* Carrito */
+
+.product-card {
+    width: 250px;
+    background-color: white;
+    border: 1px solid lightgray;
+    border-radius: 5px;
+    padding: 15px;
+    margin: 15px;
+    text-align: center;
+    display: inline-block;
+}
+
+.product-card img {
+    width: 220px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+/* Footer */
+
+footer {
+    background-color: steelblue;
+    color: white;
+    text-align: center;
+    padding: 15px;
     margin-top: 30px;
 }

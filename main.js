@@ -13,13 +13,9 @@ let reserva = [];
 // Cargo los hoteles desde el archivo JSON
 
 async function cargarHoteles() {
-
     const respuesta = await fetch("hoteles.json");
-
     hoteles = await respuesta.json();
-
     mostrarHoteles(hoteles);
-
     cargarCiudades();
 
     document.getElementById("cantidadHoteles").textContent = hoteles.length;
@@ -30,66 +26,73 @@ cargarHoteles();
 
 // Función para mostrar los hoteles en la página
 
-function mostrarHoteles(lista) {
-
+    function mostrarHoteles(lista) {
     contenedorHoteles.innerHTML = "";
+    
+    for (const hotel of lista) {
+        const card = document.createElement("div");
+        card.classList.add("card");
 
-    lista.forEach(hotel => {
-
-        contenedorHoteles.innerHTML += `
-            <div class="card">
-
+        card.innerHTML = `
             <img src="${hotel.imagen}" alt="${hotel.nombre}">
+            <h3>${hotel.nombre}</h3>
+            <p>${hotel.ciudad}</p>
+            <p>USD ${hotel.precio}</p>
+            <button id="hotel${hotel.id}">
+                Reservar
+            </button>`;
 
-                <h3>${hotel.nombre}</h3>
+        contenedorHoteles.appendChild(card);
+        const boton = document.getElementById("hotel" + hotel.id);
+        boton.addEventListener("click", function() {
+            reservarHotel(hotel.id);
+        });
+    }
 
-                <p>${hotel.ciudad}</p>
-
-                <p>USD ${hotel.precio}</p>
-
-                <button onclick="reservarHotel(${hotel.id})">
-                    Reservar
-                </button>
-
-            </div>
-        `;
-
-    });
-
-     // Actualizo la cantidad de hoteles mostrados
+    // Actualizo la cantidad de hoteles mostrados
 
     document.getElementById("cantidadHoteles").textContent = lista.length;
 
 }
 
+function filtrarPorCiudad() {
+    const ciudadSeleccionada = filtroCiudad.value;
+    const resultado = [];
+
+    for (const hotel of hoteles) {
+        if (hotel.ciudad === ciudadSeleccionada) {
+            resultado.push(hotel);
+        }
+    }
+
+    mostrarHoteles(resultado);
+}
+
 // Agrego un hotel a la reserva
 
-function reservarHotel(id){
-
-    const hotel = hoteles.find(h => h.id === id);
-
-    reserva.push(hotel);
-
-    localStorage.setItem("reserva", JSON.stringify(reserva));
-
+function reservarHotel(id) {
+    for (const hotel of hoteles) {
+        if (hotel.id === id) {
+            reserva.push(hotel);
+        }
+    }
+      localStorage.setItem("reserva", JSON.stringify(reserva));
     actualizarReserva();
-
+    
 }
+
+    
+
 
 // Calculo el total de la reserva y actualizo los contadores
 
-function actualizarReserva(){
-
+function actualizarReserva() {
     let total = 0;
-
-    reserva.forEach(hotel =>{
-
+    for(const hotel of reserva){
         total += hotel.precio;
-
-    });
+    }
 
     document.getElementById("totalReserva").textContent = total;
-  
     document.getElementById("cantidadReservas").textContent = reserva.length;
 
 }
@@ -97,89 +100,78 @@ function actualizarReserva(){
 
 // Busco hoteles por nombre
 
-buscador.addEventListener("input", ()=>{
-
+buscador.addEventListener("input", buscarHotel);
+function buscarHotel() {
     const texto = buscador.value.toLowerCase();
+    const resultado = [];
 
-    const resultado = hoteles.filter(hotel =>
-
-        hotel.nombre.toLowerCase().includes(texto)
-
-    );
+    for (const hotel of hoteles) {
+        if (hotel.nombre.toLowerCase().includes(texto)) {
+            resultado.push(hotel);
+        }
+    }
 
     mostrarHoteles(resultado);
 
-});
-
-filtroCiudad.addEventListener("change", ()=>{
-
-    const ciudad = filtroCiudad.value;
-
-    if(ciudad === ""){
-
-        mostrarHoteles(hoteles);
-
-    }else{
-
-        const resultado = hoteles.filter(hotel => hotel.ciudad === ciudad);
-
-        mostrarHoteles(resultado);
-
-    }
-
-});
-
-function cargarCiudades() {
-
-    hoteles.forEach(hotel => {
-
-        filtroCiudad.innerHTML += `
-            <option value="${hotel.ciudad}">
-                ${hotel.ciudad}
-            </option>
-        `;
-
-    });
-
 }
 
-ordenarPrecio.addEventListener("change", ()=>{
+function cargarCiudades() {
+    let ciudades = [];
+    for (const hotel of hoteles) {
+        if (!ciudades.includes(hotel.ciudad)) {
+            ciudades.push(hotel.ciudad);
+        }
+    }
 
+    ciudades.sort();
+
+    for (const ciudad of ciudades) {
+        filtroCiudad.innerHTML += `<option value="${ciudad}">${ciudad}</option>`;
+    }
+
+    filtroCiudad.addEventListener("change", filtrarPorCiudad);
+    
+}
+
+
+ordenarPrecio.addEventListener("change", ordenarHoteles);
+function ordenarHoteles() {
     let copia = [...hoteles];
 
-    if(ordenarPrecio.value === "asc"){
-
-        copia.sort((a,b)=>a.precio-b.precio);
-
-    }else{
-
-        copia.sort((a,b)=>b.precio-a.precio);
-
+    if (ordenarPrecio.value === "asc") {
+        copia.sort(function(a, b) {
+            return a.precio - b.precio;
+        });
+    } else if (ordenarPrecio.value === "desc") {
+        copia.sort(function(a, b) {
+            return b.precio - a.precio;
+        });
     }
 
     mostrarHoteles(copia);
+}
 
-});
+
 
 
 
 // Recupero la reserva guardada en LocalStorage
 
 const datos = localStorage.getItem("reserva");
-
-if(datos){
-
-    reserva = JSON.parse(datos);
-
-    actualizarReserva();
+    if(datos){
+        reserva = JSON.parse(datos);
+        actualizarReserva();
 
 }
 
-// Confirmo la reserva utilizando SweetAlert
+// Confirmo la reserva usando SweetAlert
+
 
 const botonConfirmar = document.getElementById("confirmarReserva");
 
-botonConfirmar.addEventListener("click", () => {
+botonConfirmar.addEventListener("click", confirmarReserva);
+
+function confirmarReserva() {
 
     if (reserva.length === 0) {
 
@@ -195,11 +187,12 @@ botonConfirmar.addEventListener("click", () => {
             title: "¡Reserva realizada!",
             text: "Gracias por reservar con nosotros.",
             icon: "success"
-        }).then(() => {
-            window.location.href = "carrito.html";
+        }).then(function () {
+
+            location.href = "carrito.html";
+
         });
 
     }
 
-});
-
+}

@@ -14,14 +14,15 @@ function mostrarCarrito(carrito) {
         `;  
         contenedor.appendChild(card);
     }
-    const total = carrito.reduce((acumulador, hotel) => {
-        return acumulador + hotel.precio;
-    }, 0);
+    let total = 0;
+
+for (const hotel of carrito) {
+    total = total + hotel.precio;
+}
 
     const totalHTML = document.createElement("h2");
     totalHTML.textContent = `Total de la reserva: USD ${total}`;
-
-    contenedor.appendChild(totalHTML);
+contenedor.appendChild(totalHTML);
 
 }
 
@@ -30,20 +31,20 @@ function mostrarCarrito(carrito) {
 mostrarCarrito(carrito);
 
 const botonFinalizar = document.getElementById("finalizarReserva");
+botonFinalizar.addEventListener("click", finalizarReserva);
 
-botonFinalizar.addEventListener("click", () => {
-
+function finalizarReserva() {
     Swal.fire({
-        title: "¡Reserva finalizada!",
+        title: "Reserva finalizada!",
         text: "Gracias por elegir Hixton Hoteles.",
         icon: "success"
-    }).then(() => {
+    }).then(cerrarReserva);
 
-        localStorage.removeItem("reserva");
+}
 
-        window.location.href = "index.html";
+function cerrarReserva() {
 
-    });
+    localStorage.removeItem("reserva");
+    location.href = "index.html";
 
-});
-
+}
