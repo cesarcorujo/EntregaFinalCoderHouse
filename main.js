@@ -55,6 +55,8 @@ cargarHoteles();
 
 }
 
+// Función para filtrar los hoteles por ciudad
+
 function filtrarPorCiudad() {
     const ciudadSeleccionada = filtroCiudad.value;
     const resultado = [];
@@ -67,36 +69,6 @@ function filtrarPorCiudad() {
 
     mostrarHoteles(resultado);
 }
-
-// Agrego un hotel a la reserva
-
-function reservarHotel(id) {
-    for (const hotel of hoteles) {
-        if (hotel.id === id) {
-            reserva.push(hotel);
-        }
-    }
-      localStorage.setItem("reserva", JSON.stringify(reserva));
-    actualizarReserva();
-    
-}
-
-    
-
-
-// Calculo el total de la reserva y actualizo los contadores
-
-function actualizarReserva() {
-    let total = 0;
-    for(const hotel of reserva){
-        total += hotel.precio;
-    }
-
-    document.getElementById("totalReserva").textContent = total;
-    document.getElementById("cantidadReservas").textContent = reserva.length;
-
-}
-
 
 // Busco hoteles por nombre
 
@@ -114,6 +86,8 @@ function buscarHotel() {
     mostrarHoteles(resultado);
 
 }
+
+// Cargo las ciudades en el select de filtrado
 
 function cargarCiudades() {
     let ciudades = [];
@@ -133,6 +107,7 @@ function cargarCiudades() {
     
 }
 
+// Función para ordenar los hoteles por precio
 
 ordenarPrecio.addEventListener("change", ordenarHoteles);
 function ordenarHoteles() {
@@ -151,9 +126,32 @@ function ordenarHoteles() {
     mostrarHoteles(copia);
 }
 
+// Agrego un hotel a la reserva
 
+function reservarHotel(id) {
+    for (const hotel of hoteles) {
+        if (hotel.id === id) {
+            reserva.push(hotel);
+        }
+    }
+      localStorage.setItem("reserva", JSON.stringify(reserva));
+    actualizarReserva();
+    
+}
 
+    
+// Calculo el total de la reserva y actualizo los contadores
 
+function actualizarReserva() {
+    let total = 0;
+    for(const hotel of reserva){
+        total += hotel.precio;
+    }
+
+    document.getElementById("totalReserva").textContent = total;
+    document.getElementById("cantidadReservas").textContent = reserva.length;
+
+}
 
 // Recupero la reserva guardada en LocalStorage
 
